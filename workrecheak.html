@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+    const convertTemp = (value, unit) => {
+    
+        if (typeof value !== 'number' || isNaN(value) || (unit !== 'C' && unit !== 'F')) {
+            return "ข้อมูลไม่ถูกต้อง";
+        }
+
+    
+        switch (unit) {
+            case 'C':
+                return (value * 9 / 5) + 32;
+            case 'F':
+                return (value - 32) * 5 / 9;
+            default:
+                return "ข้อมูลไม่ถูกต้อง";
+        }
+    };
+
+
+    const rawValue = prompt("กรุณากรอกค่าอุณหภูมิ:");
+    const rawUnit = prompt("กรุณากรอกหน่วย ('C' หรือ 'F'):");
+    const numValue = (rawValue === null || rawValue.trim() === "") ? NaN : Number(rawValue);
+    const result = convertTemp(numValue, rawUnit);
+    document.writeln("ผลลัพธ์: " + result);
+    </script>
+</body>
+</html>
