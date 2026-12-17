@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตัวอย่าง Internal</title>
+</head>
+<body>
+    <h2>ส่วนบนของหน้าเว็บ</h2>
+    <p>ข้อความนี้แสดงผลก่อนโค้ด JavaScript จะทำงาน</p>
+
+    <script>
+// 1. การเขียนข้อความธรรมดา
+document.writeln("<h3>นี่คือข้อความที่เขียนด้วย document.writeln()</h3>");
+
+// 2. การใช้ตัวแปร (Variables) และการต่อสตริง
+const user = "คุณสมบัติ";
+const message = "ยินดีต้อนรับเข้าสู่โลกของ JavaScript!";
+document.writeln("<p>สวัสดี, " + user + "!</p>");
+
+7
+
+// 3. การเขียนโค้ด HTML ที่ซับซ้อนขึ้น
+document.writeln("<p style='color: green;'><strong>" + message + "</strong></p>");
+// การใช้document.writeln() ภายในแท็ก <script> เป็นวิธีพื้นฐานในการเขียนข้อความหรือ HTML
+// ออกไปยังหน้าเว็บโดยตรง
+// 4. document.writeln() มักจะถูกใช้ใน HTML/DOM
+// แต่การใช้ document.write/writeln หลังจากหน้าโหลดเสร็จแล้ว
+// จะล้างหน้าเว็บทั้งหมดทิ้ง (Overwriting) ดังนั้นจึงไม่เป็นที่นิยม
+</script>
+
+<h2>ส่วนล่างของหน้าเว็บ</h2>
+<p>โค้ด JavaScript ด้านบนได้ทำการแทรกเนื้อหาไปแล้ว</p>
+
+
+</body>
+</html>

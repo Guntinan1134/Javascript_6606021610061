@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำนวณค่าBMI</title>
+</head>
+<body>
+    <div id = "result"</div>
+    <script>
+        function calculateBMI(weight, height){
+            return weight / (height * height);
+        }
+        function getBMIStatus(bmiValue){
+            if (bmiValue < 18.5){
+                return "ผอมเกินไป";
+            }
+            else if (bmiValue <= 24.9){
+                return "น้ำหนักปกติ";
+            }
+            else if (bmiValue > 24.9){
+                return "น้ำหนักเกิน/อ้วน";
+            }
+        }
+        const weight = Number(prompt("กรุณากรอกน้ำหนักของคุณ"));
+        const height = Number(prompt("กรุณากรอกส่วนสูงของคุณ"));
+        const bmiValue = calculateBMI(weight, height)
+        const status = getBMIStatus(bmiValue)
+
+        document.write(
+        `---ผลการประเมิน BMI---<br>
+        น้ำหนัก : ${weight} , ส่วนสูง : ${height}<br>
+        ค่า BMI ของคุณคือ : ${bmiValue}<br>
+        สถานะของคุณคือ : ${status}`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เปลี่ยนอุณหภูมิจาก C เป็น F</title>
+</head>
+<body>
+    <script>
+        let input = prompt("กรุณาป้อนค่าอุณหภูมิ (ตัวเลข):");
+        let unit = prompt("กรุณาป้อนค่าอุณหภูมิ ('C' หรือ 'F')")
+        let tem = (input)
+
+        if(unit == 'C'){
+            let fahrenheit = (tem * 9 / 5) + 32;
+            document.writeln(`อุณหภูมิ ${tem} C เท่ากับ ${fahrenheit}`)
+        }
+        else if(unit == 'F'){
+            let celsius = (tem - 32)* 5 / 9;
+            document.writeln(`อุณหภูมิ ${tem} F เท่ากับ ${celsius}`)
+        }
+        else{
+            document.writeln("ข้อมูลไม่ถูกต้อง")
+        }
+    </script>
+</body>
+</html>
