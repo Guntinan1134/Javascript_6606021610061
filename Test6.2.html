@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Print And Sum</title>
+</head>
+<body>
+
+<script>
+function printAndSum(limit) {
+
+    let sum = 0;
+    let numbers = [];
+
+    document.write("--- ตัวเลขที่ไม่ได้หารด้วย 3 ลงตัว (จาก 1 ถึง "
+                   + limit + ") ---<br>");
+
+    
+    for (let i = 1; i <= limit; i++) {
+
+        
+        if (i % 3 === 0) {
+
+            document.write("[CONTINUE] ข้ามตัวเลข " + i +
+                           " (หารด้วย 3 ลงตัว)<br>");
+
+            continue;
+        }
+
+        
+        document.write("> ตัวเลข: " + i + "<br>");
+
+        sum += i;
+        numbers.push(i);
+    }
+
+    document.write("[ผลลัพธ์] ผลรวมของตัวเลขที่เหลือคือ: "
+                   + sum + " (มาจาก "
+                   + numbers.join(" + ") + ")");
+}
+
+
+let limit = prompt("กรุณาป้อนตัวเลขสูงสุด:");
+
+if (limit === null || limit.trim() === "" ||
+    isNaN(limit) || Number(limit) < 1 ||
+    !Number.isInteger(Number(limit))) {
+
+    document.write("ข้อมูลไม่ถูกต้อง");
+
+} else {
+
+    printAndSum(Number(limit));
+
+}
+
+</script>
+
+</body>
+</html>

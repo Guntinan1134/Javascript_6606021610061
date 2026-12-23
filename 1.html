@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Menu</title>
+</head>
+<body>
+    <script>
+        function rectArea(w,h){
+            return w * h;
+        }
+
+        function triArea(base, height) {
+            return 0.5 * base * height;
+        }
+
+        function circle(radius) {
+            return Math.PI * radius * radius;
+        }
+
+        function runShapeMenu() {
+            let choice;
+
+            do{
+                choice = Number(prompt(
+                    "---โปรแกรมคำนวณรูปทรงและเลขยกกำลัง---\n" +
+                    "1. พื้นที่สี่เหลี่ยมผืนผ้า\n" +
+                    "2. พื้นที่สามเหลี่ยม\n" +
+                    "3. พื้นที่วงกลม\n" +
+                    "0. ออกจากโปรแกรม"
+                ));
+
+                switch (choice) {
+                    case 1:
+                        let w = Number(prompt("กรอกความกว้าง"));
+                        let h = Number(prompt("กรอกความยาว"));
+
+                        if (w > 0 && h > 0){
+                            alert("พื้นที่สี่เหลี่ยมผืนผ้า = " + rectArea(w, h));
+                        }
+                        else {
+                            alert("กรุณากรอกตัวเลขให้ถูกต้อง");
+                        }
+                        break;
+
+                    case 2:
+                        let base = Number(prompt("กรุณากรอกความยาวฐาน"));
+                        let height = Number(prompt("กรุณากรอกความสูง"));
+
+                        if (base > 0 && height >0) {
+                            alert("พื้นที่สามเหลี่ยม = " + triArea(base , height));
+                        
+                        }
+                        else {
+                            alert("กรุณากรอกตัวเลขให้ถูกต้อง");
+                        }
+                        break;
+
+                        case 3:
+                            let radius = Number(prompt("กรอกรัศมี"));
+
+                            if (radius > 0) {
+                                alert("พื้นที่วงกลม = " + circle(radius).toFixed(2));
+                            }
+                            else {
+                                alert("กรุณากรอกตัวเลขให้ถูกต้อง")
+                            }
+                            break;
+                        case 0:
+                            break;
+
+                        default:
+                            alert("ข้อมูลไม่ถูกต้อง กรุณาเลือกใหม่");
+
+
+                }
+            } while (choice !== 0);
+
+            document.write("ออกจากโปรแกรมเรียบร้อยแล้ว");
+        }
+        runShapeMenu();
+    </script>
+</body>
+</html>

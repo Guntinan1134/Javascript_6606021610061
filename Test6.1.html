@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplication Table</title>
+</head>
+<body>
+
+<script>
+function MultiplicationTable() {
+
+    let number = prompt("กรุณาป้อนแม่สูตรคูณ:");
+    let round = prompt("กรุณาป้อนจำนวนรอบ:");
+
+    
+    if (number === null || round === null ||
+        number.trim() === "" || round.trim() === "" ||
+        isNaN(number) || isNaN(round)) {
+
+        document.write("ข้อมูลไม่ถูกต้อง");
+
+    } else {
+
+        number = Number(number);
+        round = Number(round);
+
+        document.write("--- สูตรคูณแม่ " + number +
+                       " จำนวน " + round + " รอบ ---<br>");
+
+
+        for (let i = 1; i <= round; i++) {
+            document.write(number + " x " + i +
+                           " = " + (number * i) + "<br>");
+        }
+    }
+}
+
+
+MultiplicationTable();
+
+</script>
+
+</body>
+</html>

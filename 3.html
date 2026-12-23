@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Discount Menu</title>
+</head>
+<body>
+
+<script>
+function runDiscountMenu() {
+
+    let price = Number(prompt("กรอกราคาสินค้า"));
+    let choice;
+
+    let memberUsed = false;
+    let festivalUsed = false;
+    let noDiscount = false;
+
+    let total = price;
+
+    if (price <= 0 || isNaN(price)) {
+        alert("กรุณากรอกราคาให้ถูกต้อง");
+        document.write("ข้อมูลไม่ถูกต้อง");
+    } else {
+
+        do {
+            choice = Number(prompt(
+                "โปรแกรมคำนวณส่วนลดสินค้า\n" +
+                "ราคาสินค้า: " + total.toFixed(2) + " บาท\n\n" +
+                "1. ส่วนลดสมาชิก 10%\n" +
+                "2. ส่วนลดเทศกาล 20%\n" +
+                "3. ไม่รับส่วนลด\n" +
+                "0. ออกจากโปรแกรม"
+            ));
+
+            switch (choice) {
+
+                case 1:
+                    if (noDiscount) {
+                        alert("คุณเลือกไม่รับส่วนลดแล้ว");
+                    } else if (memberUsed) {
+                        alert("ใช้สิทธิ์นี้ซ้ำไม่ได้");
+                    } else {
+                        let discount = total * 0.10;
+                        total -= discount;
+                        memberUsed = true;
+
+                        alert("ส่วนลดสมาชิก 10% (-" +
+                            discount.toFixed(2) +
+                            " บาท) คงเหลือ " +
+                            total.toFixed(2) + " บาท");
+                    }
+                    break;
+
+                case 2:
+                    if (noDiscount) {
+                        alert("คุณเลือกไม่รับส่วนลดแล้ว");
+                    } else if (festivalUsed) {
+                        alert("ใช้สิทธิ์นี้ซ้ำไม่ได้");
+                    } else {
+                        let discount = total * 0.20;
+                        total -= discount;
+                        festivalUsed = true;
+
+                        alert("ส่วนลดเทศกาล 20% (-" +
+                            discount.toFixed(2) +
+                            " บาท) คงเหลือ " +
+                            total.toFixed(2) + " บาท");
+                    }
+                    break;
+
+                case 3:
+                    if (!memberUsed && !festivalUsed) {
+                        noDiscount = true;
+                        alert("ไม่รับส่วนลด");
+                    } else {
+                        alert("มีการใช้ส่วนลดไปแล้ว");
+                    }
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    alert("ข้อมูลไม่ถูกต้อง กรุณาเลือกใหม่");
+            }
+
+        } while (choice !== 0);
+
+        document.write("<h2>โปรแกรมคำนวณส่วนลดสินค้า</h2>");
+        document.write("ราคาเริ่มต้น: " + price.toFixed(2) + " บาท<br>");
+
+        document.write("ส่วนลดสมาชิก: " +
+            (memberUsed ? "ใช้แล้ว" : "ไม่ได้ใช้") + "<br>");
+
+        document.write("ส่วนลดเทศกาล: " +
+            (festivalUsed ? "ใช้แล้ว" : "ไม่ได้ใช้") + "<br>");
+
+        document.write("<h3>ราคาสุทธิ: " +
+            total.toFixed(2) + " บาท</h3>");
+
+        document.write("ออกจากโปรแกรมเรียบร้อยแล้ว");
+    }
+}
+
+runDiscountMenu();
+</script>
+
+</body>
+</html>

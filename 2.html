@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Menu</Menu></title>
+</head>
+<body>
+    <script>
+        function runStockMenu(){
+            let stock = 20;
+            let choice;
+            let amount;
+
+            do {
+                choice = Number(prompt(
+                    "ระบบสต็อกสินค้า\n" + 
+                    "จำนวนสินค้าคงเหลือ : " + stock + "ชิ้น\n\n" +
+                    "1. รับเข้าสินค้า\n" +
+                    "2. ขายออก\n"+
+                    "3. คืนสินค้า (บวกกลับ) \n" +
+                    "0. ออกจากโปรแกรม"
+                ));
+
+                switch (choice) {
+                    case 1:
+                        amount = Number(prompt("กรอกจำนวนสินค้าที่รับเข้า"));
+
+                        if (amount > 0) {
+                            stock += amount;
+                            alert("รับสินค้าเข้า" + amount + "ชิ้น(คงเหลือ" + stock + "ชิ้น)");
+                        }
+                        else{
+                            alert("กรอกจำนวนให้ถูกต้อง")
+                        }
+                        break;
+
+                    case 2:
+                        amount = Number(prompt("กรอกจำนวนสินค้าที่ขายออก"));
+
+                       if (amount > 0 && amount > 0) {
+                            stock -= amount;
+                            alert("สินค้าที่ขายออก" + amount + "ชิ้น(คงเหลือ" + stock + "ชิ้น)");
+                        }
+                        break;
+
+                        case 3:
+                            amount = Number(prompt("กรอกจำนวนสินค้าที่คืน"));
+
+                            if (amount > 0) {
+                                stock += amount;
+                                alert("รับสินค้าคืน" + amount + "ชิ้น(คงเหลือ" + stock + "ชิ้น)");
+                                }
+                            else{
+                                alert("กรอกจำนวนให้ถูกต้อง")
+                                }
+                        break;
+                        case 0:
+                            break;
+
+                        default:
+                            alert("ข้อมูลไม่ถูกต้อง กรุณาเลือกใหม่");
+                }
+            }
+              while (choice !== 0);
+
+            document.write("ออกจากโปรแกรมเรียบร้อยแล้ว");
+        }
+        runStockMenu();
+        
+    </script>
+</body>
+</html>
