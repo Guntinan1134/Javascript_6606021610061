@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>นับยอดเหรียญในตู้ขายสินค้าหยอดเหรียญ</title>
+  <style>
+    body {
+      font-family: "TH Sarabun New", sans-serif;
+      font-size: 22px;
+      padding: 24px;
+      max-width: 600px;
+    }
+    h2 {
+      margin-bottom: 8px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #aaa;
+      margin: 12px 0;
+    }
+    .coin-value {
+      color: blue;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>รายการเหรียญในแต่ละตู้</h2>
+  <div id="machineList"></div>
+  <hr>
+
+  <h2>นับเฉพาะเหรียญ 10 ในตู้</h2>
+  <hr>
+  <div id="summary"></div>
+
+  <script>
+    
+    let vendingMachines = [
+      [10, 5, 10, 1],
+      [5, 5, 2, 1, 1],
+      [10, 10, 10, 5],
+      [1, 10]
+    ];
+
+    let coin10Count = 0;
+    let listHtml = "";
+
+    
+    for (let i = 0; i < vendingMachines.length; i++) {
+      let machine = vendingMachines[i];
+      listHtml += `<div>ตู้ที่ ${i + 1}: [ ${machine.join(",")} ]</div>`;
+
+      for (let j = 0; j < machine.length; j++) {
+        if (machine[j] === 10) {
+          coin10Count++;
+        }
+      }
+    }
+
+    let coin10Value = coin10Count * 10;
+
+    
+    document.getElementById("machineList").innerHTML = listHtml;
+    document.getElementById("summary").innerHTML = `
+      <div>พบเหรียญ 10 ทั้งหมด: <strong>${coin10Count}</strong> เหรียญ</div>
+      <div>คิดเป็นมูลค่าเงินรวม: <span class="coin-value">${coin10Value}</span> บาท</div>
+    `;
+  </script>
+</body>
+</html>

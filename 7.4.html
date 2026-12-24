@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>บัญชีราคาขาย ต้นทุน และกำไร ของร้านค้า</title>
+  <style>
+    body {
+      font-family: "TH Sarabun New", sans-serif;
+      font-size: 22px;
+      padding: 24px;
+    }
+    h1 {
+      margin-bottom: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 420px;
+      margin-bottom: 14px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 6px 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .profit {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+    .loss {
+      color: #c62828;
+      font-weight: bold;
+    }
+    .summary {
+      font-size: 26px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>บัญชีราคาขาย ต้นทุน และกำไร ของร้านค้า</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>รายการที่</th>
+        <th>ราคาขาย</th>
+        <th>ต้นทุน</th>
+        <th>กำไร</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <div class="summary" id="totalSummary"></div>
+
+  <script>
+    
+    let products = [
+      [500, 350],
+      [1200, 900],
+      [250, 300],
+      [800, 650],
+      [1500, 1100]
+    ];
+
+    let totalProfit = 0;
+    let rowsHtml = "";
+
+    
+    for (let i = 0; i < products.length; i++) {
+      let price = products[i][0];
+      let cost = products[i][1];
+      let profit = price - cost;
+      totalProfit += profit;
+
+      let profitClass = profit < 0 ? "loss" : "profit";
+
+      rowsHtml += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${price}</td>
+          <td>${cost}</td>
+          <td class="${profitClass}">${profit}</td>
+        </tr>
+      `;
+    }
+
+    
+    document.getElementById("tableBody").innerHTML = rowsHtml;
+
+    let totalClass = totalProfit < 0 ? "loss" : "profit";
+    document.getElementById("totalSummary").innerHTML = `
+      ยอดกำไรสะสมสุทธิทั้งหมด: <span class="${totalClass}">${totalProfit} บาท</span>
+    `;
+  </script>
+</body>
+</html>

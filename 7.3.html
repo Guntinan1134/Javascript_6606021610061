@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ค้นหาพนักงานขายดีเด่นประจำเดือน</title>
+  <style>
+    body {
+      font-family: "TH Sarabun New", sans-serif;
+      font-size: 22px;
+      padding: 24px;
+      max-width: 650px;
+    }
+    h1 {
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin-bottom: 8px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #bbb;
+      margin: 18px 0;
+    }
+    ul {
+      margin: 8px 0 16px 24px;
+    }
+    li {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ค้นหาพนักงานขายดีเด่นประจำเดือน</h1>
+
+  <h2>รายการยอดขายพนักงาน:</h2>
+  <ul id="salesList"></ul>
+
+  <hr>
+
+  <h2>ผลลัพธ์พนักงานดีเด่น (Output):</h2>
+  <div id="bestSalesperson"></div>
+
+  <script>
+    
+    let salesData = [
+      ["สมชาย", 45000],
+      ["วิภา", 72000],
+      ["มานะ", 58000],
+      ["จินดา", 85000],
+      ["เกษม", 69000]
+    ];
+
+    
+    let maxSales = salesData[0][1];
+    let topEmployee = salesData[0][0];
+    let listHtml = "";
+
+    for (let i = 0; i < salesData.length; i++) {
+      let name = salesData[i][0];
+      let currentSales = salesData[i][1];
+
+      listHtml += `<li>${name}: ${currentSales} บาท</li>`;
+
+      if (currentSales > maxSales) {
+        maxSales = currentSales;
+        topEmployee = name;
+      }
+    }
+
+    
+    document.getElementById("salesList").innerHTML = listHtml;
+    document.getElementById("bestSalesperson").innerHTML = `
+      <div>พนักงานดีเด่นประจำเดือนคือ: <strong>${topEmployee}</strong></div>
+      <div>ยอดขายสูงสุด: <strong>${maxSales}</strong> บาท</div>
+    `;
+  </script>
+</body>
+</html>

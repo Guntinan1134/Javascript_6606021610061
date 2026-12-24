@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบจัดการเกรดนักเรียน</title>
+  <style>
+    body {
+      font-family: "TH Sarabun New", sans-serif;
+      font-size: 22px;
+      padding: 24px;
+    }
+    h1 {
+      margin-bottom: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 480px;
+      margin-bottom: 10px;
+    }
+    th, td {
+      border: 1px solid #888;
+      padding: 6px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .note {
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    .summary-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ระบบจัดการเกรดนักเรียน</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ชื่อนักเรียน</th>
+        <th>คะแนนเก็บ</th>
+        <th>คะแนนสอบ</th>
+        <th>รวม</th>
+        <th>เกรด</th>
+      </tr>
+    </thead>
+    <tbody id="gradeTableBody"></tbody>
+  </table>
+
+  <div class="note">เกณฑ์คะแนน (80=A, 70=B, 60=C, 50=D, ต่ำกว่า 50=F)</div>
+
+  <div class="summary-title">สรุปผลภาพรวม</div>
+  <div id="summaryText"></div>
+
+  <script>
+    
+    let countInput = prompt("กรุณาระบุจำนวนนักเรียนทั้งหมด:");
+    let studentCount = parseInt(countInput, 10);
+
+    if (isNaN(studentCount) || studentCount <= 0) {
+      document.getElementById("summaryText").innerHTML = "จำนวนนักเรียนไม่ถูกต้อง กรุณารีเฟรชหน้าเว็บเพื่อกรอกใหม่";
+    } else {
+      let students = [];
+      let totalAllScores = 0;
+      let passCount = 0;
+
+      for (let i = 0; i < studentCount; i++) {
+        let name = prompt(`ระบุชื่อนักเรียนคนที่ ${i + 1}:`) || `นักเรียน ${i + 1}`;
+        let workScore = parseFloat(prompt(`คะแนนเก็บของ ${name}:`)) || 0;
+        let examScore = parseFloat(prompt(`คะแนนสอบของ ${name}:`)) || 0;
+        let total = workScore + examScore;
+
+        
+        let grade = "F";
+        if (total >= 80) {
+          grade = "A";
+        } else if (total >= 70) {
+          grade = "B";
+        } else if (total >= 60) {
+          grade = "C";
+        } else if (total >= 50) {
+          grade = "D";
+        }
+
+        if (total >= 50) {
+          passCount++;
+        }
+
+        totalAllScores += total;
+        students.push({ name, workScore, examScore, total, grade });
+      }
+
+      
+      let rowsHtml = "";
+      for (let i = 0; i < students.length; i++) {
+        let s = students[i];
+        rowsHtml += `
+          <tr>
+            <td>${s.name}</td>
+            <td>${s.workScore}</td>
+            <td>${s.examScore}</td>
+            <td><strong>${s.total}</strong></td>
+            <td><strong>${s.grade}</strong></td>
+          </tr>
+        `;
+      }
+      document.getElementById("gradeTableBody").innerHTML = rowsHtml;
+
+      let averageScore = (totalAllScores / studentCount).toFixed(2);
+      document.getElementById("summaryText").innerHTML = `
+        <div>คะแนนเฉลี่ยของห้อง: <strong>${averageScore}</strong> คะแนน</div>
+        <div>จำนวนนักเรียนที่สอบผ่าน (D ขึ้นไป): <strong>${passCount}</strong> จาก ${studentCount} คน</div>
+      `;
+    }
+  </script>
+</body>
+</html>
