@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let cart = ["Milk", "Bread"];
+        document.write("<h3>รายการในตะกร้าเริ่มต้น: " + cart.join(", ") + "</h3>");
+
+        let newItem = prompt("กรุณาเพิ่มชื่อสินค้าในตะกร้า (push):");
+        if (newItem) {
+            cart.push(newItem);
+            document.write("<p>[PUSH] เพิ่ม " + newItem + " แล้ว | ตะกร้าปัจจุบัน: " + cart + "</p>");
+        }
+
+        // 2. ทดลอง pop() - ลบสินค้าตัวสุดท้าย
+        let confirmPop = prompt("ต้องการลบสินค้าตัวสุดท้ายหรือไม่? (พิมพ์ y เพื่อตกลง)");
+        if (confirmPop === 'y') {
+            let removed = cart.pop();
+            document.write("<p>[POP] ลบ " + removed + " ออกแล้ว | ตะกร้าปัจจุบัน: " + cart + "</p>");
+        }
+
+        // 3. ทดลอง splice() - แทนที่ข้อมูลในตำแหน่งที่ 1
+        let replaceItem = prompt("ระบุชื่อสินค้าใหม่เพื่อแทนที่ตำแหน่งที่ 1 (splice):");
+        if (replaceItem) {
+            cart.splice(1, 1, replaceItem);
+            document.write("<p>[SPLICE] แทนที่ตำแหน่งที่ 1 ด้วย " + replaceItem + " | ตะกร้าปัจจุบัน: " + cart + "</p>");
+        }
+
+        // 4. ทดลอง slice() - คัดลอก 2 รายการแรก
+        let preview = cart.slice(0, 2);
+        document.write("<p>[SLICE] คัดลอก 2 รายการแรกมาดู: " + preview + "</p>");
+        document.write("<b>สรุปรายการสุดท้ายในตะกร้า: " + cart + "</b>");
+
+    </script>
+</body>
+
+</html>
